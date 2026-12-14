@@ -146,6 +146,13 @@ img[data-quadro].visivel { visibility: visible; }
   transform: translate(-50%, -50%);
 }
 
+/* "© 2026 Isabella Brum" no canto de cima, à direita, do menu: discreto */
+.direitos {
+  transform: translate(-100%, -50%);
+  color: var(--BrancoBase); opacity: 0.4;
+  font-size: 34px; line-height: 1; white-space: nowrap;
+}
+
 /* Brilho ao redor do que pode ser clicado e sombra das gavetas */
 .peca > img, .peca > .forma { transition: filter 0.3s; }
 .brilho > img { filter: drop-shadow(0 0 20.8px rgba(252, 240, 180, 0.8)); }

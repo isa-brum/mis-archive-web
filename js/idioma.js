@@ -38,6 +38,7 @@ document.documentElement.classList.toggle("celular", ehCelular);
 const TEXTOS_WEB = {
   "MIS Archive": { en: "MIS Archive", pt: "Arquivo do MIS" },
   "girar": { en: "turn your phone sideways to play", pt: "vire o celular para jogar" },
+  "direitos": { en: "© 2026 Isabella Brum", pt: "© 2026 Isabella Brum" },
   "trava": { en: "if nothing happens, turn off the rotation lock", pt: "se nada acontecer, desligue a trava de rotação" },
   // Nomes dos botões para leitores de tela
   "Play": { en: "Play", pt: "Jogar" },

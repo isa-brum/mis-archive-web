@@ -22,9 +22,25 @@ setInterval(() => {
 }, 400);
 
 function ajustarTudo() {
+  ajustarMoldura();
   for (const cena of Cena.vivas) cena.medir();
   atualizarBloqueio();
 }
+
+// COMPUTADOR: janela muito alta ou muito larga ganha faixas pretas, como no app de Mac,
+// em vez de esticar a continuação do cenário (proporções em js/config.js)
+function ajustarMoldura() {
+  const tela = document.getElementById("tela");
+  if (telaDeToque || ehCelular) return;
+  const L = innerWidth, A = innerHeight;
+  const largura = Math.min(L, A * CONFIG.proporcaoMaximaNoComputador);
+  const altura = Math.min(A, L / CONFIG.proporcaoMinimaNoComputador);
+  Object.assign(tela.style, {
+    left: (L - largura) / 2 + "px", right: "auto", width: largura + "px",
+    top: (A - altura) / 2 + "px", bottom: "auto", height: altura + "px",
+  });
+}
+ajustarMoldura();
 
 // CELULAR EM PÉ: o jogo fica bloqueado, com o aviso para virar o celular
 function atualizarBloqueio() {

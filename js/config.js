@@ -23,6 +23,12 @@ const CONFIG = {
   // da arte, então corta no máximo ~49 px de cada lado.
   zoomMaximoLateral: 1.05,
 
+  // COMPUTADOR (mouse), como no app de Mac: a janela nunca deforma o cenário. Entre estas proporções
+  // (largura ÷ altura) vale a regra da web, com a continuação do cenário; fora delas, o que sobra fica preto.
+  // 1,27 = a arte com o corte lateral máximo, sem continuação em cima e embaixo. 2 = um pouco mais largo que 16:9.
+  proporcaoMinimaNoComputador: 1.27,
+  proporcaoMaximaNoComputador: 2,
+
   // Enquadramento vertical de cada cena no corte do iPad
   ancoraDaSala: 0.4077,
   ancoraDoCentro: 0.5,
@@ -50,7 +56,7 @@ const CONFIG = {
   duracaoDoQuadro: 0.12, // stop motion
 
   // VÍDEO FINAL
-  duracaoDoVideo: 8.7,
+  duracaoDoVideo: 18.5, // VideoDigitalizacao.mp4 (versão 1.3 do app, 10/12/2026)
   tempoDoTextoDigitalizacao: 1,
   fadeDoVideo: 0.8,
 

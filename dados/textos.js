@@ -40,6 +40,10 @@ window.TEXTOS = {
   "en": "Check your\ntask board",
   "pt": "confira seu\nquadro de tarefas"
  },
+ "check your task board": {
+  "en": "check your task board",
+  "pt": "confira seu quadro de tarefas"
+ },
  "click around to explore the room": {
   "en": "click around to explore the room",
   "pt": "explore a sala"

@@ -3,6 +3,7 @@
 
 class Inventario {
   // itens: Set com "Fita" e "Conversor". aoSoltar(item, ponto do canvas) devolve true se o lugar aceitou.
+  // Só conta como arraste se o objeto andou um pouco (um clique parado não solta nada, como no app).
   constructor(cena, itens, aoSoltar = () => false) {
     this.cena = cena;
     this.itens = itens;
@@ -66,12 +67,13 @@ class Inventario {
     });
     const soltar = (e) => {
       if (!inicio || e.pointerId !== inicio.id) return;
-      inicio = null;
       el.classList.remove("arrastando");
       const r = this.cena.palco.getBoundingClientRect();
       const s = this.cena.m.escala;
       const ponto = { x: (e.clientX - r.left) / s, y: (e.clientY - r.top) / s };
-      const aceito = e.type === "pointerup" && this.aoSoltar(nome, ponto);
+      const andou = Math.hypot(e.clientX - inicio.x, e.clientY - inicio.y) > 10;
+      const aceito = e.type === "pointerup" && andou && this.aoSoltar(nome, ponto);
+      inicio = null;
       if (!aceito) deslocar(el, 0, 0); // errou o lugar: volta para o inventário
     };
     el.addEventListener("pointerup", soltar);

@@ -38,6 +38,7 @@ async function abrirMenu(anterior) {
 
   cena.adicionar(fundo(cena, "FundoMenu"), escuro(0.1), titulo, sobre, jogar);
   if (CONFIG.mostrarBotaoDeIdioma) cena.adicionar(botoesDeIdioma(cena));
+  cena.adicionar(avisoDeDireitos(cena));
   await cena.mostrar(anterior);
   Carregador.emOrdem();
 }
@@ -63,5 +64,15 @@ function botoesDeIdioma(cena) {
     el.append(b);
   }
   posicionarNoCantoDeCima(cena, el, CONFIG.topoDoIdioma, CONFIG.topoDoIdiomaNoIPhone);
+  return el;
+}
+
+// "© 2026 Isabella Brum", discreto, no canto de cima, à direita (só na web)
+function avisoDeDireitos(cena) {
+  const el = peca({ classe: "direitos sem-toque", html: textoHTML("direitos") });
+  cena.aoMedir((m) => {
+    el.style.left = m.canto(CONFIG.margemDosCantos).dir + "px";
+    el.style.top = m.canto(0).topo + misturar(CONFIG.topoDoIdioma, CONFIG.topoDoIdiomaNoIPhone, m.k) + "px";
+  });
   return el;
 }
