@@ -51,6 +51,7 @@ const CONFIG = {
   // Distância do centro de "menu" e "pt en" até o topo da tela
   topoDoMenu: 92, topoDoMenuNoIPhone: 74,
   topoDoIdioma: 52, topoDoIdiomaNoIPhone: 74, // no iPad fica mais alto, para caber acima do papel do título
+  topoDosDireitos: 26, topoDosDireitosNoIPhone: 40, // "© 2026 Isabella Brum", bem no alto, longe do título
 
   // ANIMAÇÃO
   duracaoDoQuadro: 0.12, // stop motion

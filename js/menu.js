@@ -72,7 +72,7 @@ function avisoDeDireitos(cena) {
   const el = peca({ classe: "direitos sem-toque", html: textoHTML("direitos") });
   cena.aoMedir((m) => {
     el.style.left = m.canto(CONFIG.margemDosCantos).dir + "px";
-    el.style.top = m.canto(0).topo + misturar(CONFIG.topoDoIdioma, CONFIG.topoDoIdiomaNoIPhone, m.k) + "px";
+    el.style.top = m.canto(0).topo + misturar(CONFIG.topoDosDireitos, CONFIG.topoDosDireitosNoIPhone, m.k) + "px";
   });
   return el;
 }
