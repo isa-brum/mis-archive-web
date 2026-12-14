@@ -46,8 +46,12 @@ function papelIntroducao(cena, aoTerminar) {
 function papelStaff(cena, aoTerminar) {
   const papel = peca({ x: 1024, y: 768, largura: 2048 * 0.9, imagem: "PapelStaff" });
   const conteudo = peca({ x: 1024, y: 768, largura: 1480, classe: "texto-do-staff" });
+  // Montado como no app (StaffMemberOverlay.swift): o título traz um espaço antes e "\n " depois, e um espaço
+  // na letra padrão separa os dois textos. O espaço grande que abre a 2ª linha dá o respiro entre título e
+  // texto, e os espaços do começo da linha fazem o texto quebrar no mesmo lugar do iPad. Não apagar.
   conteudo.innerHTML =
-    `<span class="manuscrita">${marcar(texto(" You are now a MIS staff member\n ").trim())}</span>` +
+    `<span class="manuscrita">${marcar(texto(" You are now a MIS staff member\n "))}</span>` +
+    `<span class="espaco-padrao"> </span>` +
     `<span>${textoHTML("welcome to archive! Complete the missions and help preserving the museum collection")}</span>`;
   return camada("", [escuro(0.5), grupoCentral(papel, conteudo), botaoDaTela("Continue", aoTerminar)]);
 }

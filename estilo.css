@@ -214,9 +214,9 @@ img[data-quadro].visivel { visibility: visible; }
 
 /* PAPÉIS */
 .texto-do-papel { color: var(--CinzaTexto); font-size: 100.7px; }
-.texto-do-staff { color: var(--CinzaTitulo); font-size: 81.6px; text-align: center; }
-.texto-do-staff span { display: block; }
-.texto-do-staff .manuscrita { font-family: "Manuscrita", sans-serif; font-size: 126.7px; line-height: 0.82; white-space: nowrap; }
+.texto-do-staff { color: var(--CinzaTitulo); font-size: 81.6px; text-align: center; white-space: pre-wrap; }
+.texto-do-staff .manuscrita { font-family: "Manuscrita", sans-serif; font-size: 126.7px; line-height: 0.82; white-space: pre; }
+.texto-do-staff .espaco-padrao { font-family: system-ui, sans-serif; font-size: 17px; }
 
 /* ABOUT */
 .texto-do-about {
