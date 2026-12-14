@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
 Copia a arte do app (projeto Xcode) para a versão web, SEM alterar nada nos arquivos:
-imagens, fontes e vídeo são copiados byte a byte.
+imagens e fontes são copiadas byte a byte.
+
+O vídeo final NÃO vem do app: o do app tem 192×144 e pixela no computador. A web usa um de
+640×480, montado do vídeo original do MIS por ferramentas/montar_video.swift.
 
 Também gera, a partir do catálogo do app:
   dados/textos.js   todos os textos do Localizable.xcstrings (inglês e pt-BR)
@@ -10,22 +13,35 @@ Também gera, a partir do catálogo do app:
 
 Rode de novo sempre que a arte ou os textos do app mudarem:
     python3 ferramentas/copiar_assets.py
-Se o projeto do app estiver em outro lugar, passe o caminho:
+O app é procurado ao lado desta pasta: a pasta "MIS Archive…" de versão mais alta
+(hoje "MIS Archive 1.3"). Se ele estiver em outro lugar, passe o caminho:
     python3 ferramentas/copiar_assets.py "/caminho/para/MIS Archive"
 """
 import json
+import re
 import shutil
 import sys
 import unicodedata
 from pathlib import Path
 
 WEB = Path(__file__).resolve().parents[1]
-PROJETO = Path(sys.argv[1]) if len(sys.argv) > 1 else WEB.parent / "MIS Archive"
+
+
+def achar_o_app():
+    """A pasta "MIS Archive…" ao lado da web com o projeto do app; se houver várias, a de versão mais alta."""
+    versao = lambda p: [int(n) for n in re.findall(r"\d+", p.name)]
+    candidatas = [p for p in WEB.parent.glob("MIS Archive*")
+                  if p != WEB and (p / "MIS Archive" / "Localizable.xcstrings").exists()]
+    if not candidatas:
+        sys.exit("Não achei o app ao lado da pasta da web. Passe o caminho: python3 ferramentas/copiar_assets.py \"/caminho/do/app\"")
+    return max(candidatas, key=versao)
+
+
+PROJETO = Path(sys.argv[1]) if len(sys.argv) > 1 else achar_o_app()
 APP = PROJETO / "MIS Archive"
 CATALOGO = APP / "Assets.xcassets"
 IMAGENS = WEB / "assets" / "imagens"
 FONTES = WEB / "assets" / "fontes"
-VIDEO = WEB / "assets" / "video"
 DADOS = WEB / "dados"
 
 
@@ -54,13 +70,11 @@ def copiar_imagens():
     return lista
 
 
-def copiar_fontes_e_video():
+def copiar_fontes():
     FONTES.mkdir(parents=True, exist_ok=True)
-    VIDEO.mkdir(parents=True, exist_ok=True)
     for arquivo in (APP / "Resources").iterdir():
-        destino = {".otf": FONTES, ".mp4": VIDEO}.get(arquivo.suffix.lower())
-        if destino:
-            shutil.copyfile(arquivo, destino / arquivo.name)
+        if arquivo.suffix.lower() == ".otf":
+            shutil.copyfile(arquivo, FONTES / arquivo.name)
 
 
 def gerar_textos():
@@ -105,8 +119,9 @@ def escrever(arquivo, variavel, dados):
 
 if __name__ == "__main__":
     imagens = copiar_imagens()
-    copiar_fontes_e_video()
+    copiar_fontes()
     escrever("imagens.js", "IMAGENS", imagens)
     escrever("textos.js", "TEXTOS", gerar_textos())
     escrever("cores.js", "CORES", gerar_cores())
-    print(f"{len(imagens)} imagens, fontes, vídeo, textos e cores copiados.")
+    print(f"App: {PROJETO.name}. {len(imagens)} imagens, fontes, textos e cores copiados.")
+    print("O vídeo final não foi tocado (é o de 640×480 da web; para refazer: swift ferramentas/montar_video.swift).")

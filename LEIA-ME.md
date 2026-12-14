@@ -53,9 +53,15 @@ Para tirar o botão do menu: `mostrarBotaoDeIdioma: false` em `js/config.js`.
 
 ## Atualizar arte e textos
 
-As imagens, fontes e o vídeo são cópias idênticas do app. Quando mudarem lá:
+As imagens e fontes são cópias idênticas do app (a pasta `MIS Archive…` de versão mais alta, ao lado desta).
+Quando mudarem lá:
 
     python3 ferramentas/copiar_assets.py
+
+O vídeo final é a exceção: o do app tem 192×144 e pixela no computador. A web usa um de 640×480,
+montado do vídeo original do MIS com os mesmos cortes do app. Para refazer:
+
+    swift ferramentas/montar_video.swift
 
 ## Publicar
 
