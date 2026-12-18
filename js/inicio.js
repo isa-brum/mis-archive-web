@@ -42,12 +42,12 @@ function ajustarMoldura() {
 }
 ajustarMoldura();
 
-// CELULAR EM PÉ: o jogo fica bloqueado, com o aviso para virar o celular
+// CELULAR OU TABLET EM PÉ: o jogo fica bloqueado, com o aviso para virar o celular
 function atualizarBloqueio() {
   const aviso = document.getElementById("vire");
-  aviso.querySelector("strong").textContent = texto("girar");
+  aviso.querySelector("strong").textContent = texto(ehCelular ? "girar" : "girarTablet");
   aviso.querySelector("span").textContent = texto("trava");
-  const agora = ehCelular && innerHeight > innerWidth;
+  const agora = (ehCelular || telaDeToque) && innerHeight > innerWidth; // celular e tablet (iPad) só deitados
   if (agora === emPe) return;
   emPe = agora;
   aviso.hidden = !agora;

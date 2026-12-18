@@ -1,13 +1,17 @@
 // PAPÉIS — os bilhetes de texto do jogo.
 "use strict";
 
-// Botão de seta (próximo) que vira "ok" na última página
+// Botão de seta (próximo) que vira "ok" na última página. Com o "ok" à vista, tocar em qualquer
+// lugar da tela também dá o ok (el.cobertura: ponha por cima de tudo no bilhete).
 function botaoDePagina({ x, y, larguraSeta, larguraOk, aoClicar }) {
   const el = botao({ x, y, rotulo: "Next", aoClicar });
+  el.cobertura = botaoDaTela("Continue", aoClicar);
+  el.cobertura.hidden = true;
   el.atualizar = (ultima) => {
     el.replaceChildren(img(ultima ? "BotaoOk" : "BotaoSeta"));
     el.style.width = (ultima ? larguraOk : larguraSeta) + "px";
     el.setAttribute("aria-label", texto(ultima ? "Continue" : "Next"));
+    el.cobertura.hidden = !ultima;
   };
   return el;
 }
@@ -39,7 +43,7 @@ function papelIntroducao(cena, aoTerminar) {
     proximo.atualizar(pagina === paginas.length - 1);
   }
   mostrar();
-  return camada("", [escuro(0.4), grupoCentral(papel, fita, conteudo, proximo)]);
+  return camada("", [escuro(0.4), grupoCentral(papel, fita, conteudo, proximo), proximo.cobertura]);
 }
 
 // "Agora você faz parte do MIS": toque em qualquer lugar para continuar
@@ -80,5 +84,5 @@ function bilhete(cena, { paginas, xTexto, yTexto, largura, altura, tamanho, esqu
   cena.aoMedir((m) => {
     grupo.style.transform = `translate(${m.dir - CONFIG.largura}px, ${subirDoCorte(m, 1428)}px)`;
   });
-  return camada("", [escuro(0.2), grupo]);
+  return camada("", [escuro(0.2), grupo, proximo.cobertura]);
 }

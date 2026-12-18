@@ -21,8 +21,10 @@ fica em `../MIS Archive 1.3 - iOS` e tem seu próprio `CLAUDE.md`; as regras de 
   "sobre", "menu" e "jogar" a 85%; sem faixas pretas no tablet nem no computador em janelas de proporção comum (continuação do cenário, `fundo()` em `js/pecas.js`);
   no computador (mouse), janela mais alta que 1,27 ou mais larga que 2 (largura ÷ altura) ganha faixas pretas, como no app de Mac,
   em vez de esticar o cenário (`ajustarMoldura()` em `js/inicio.js`, valores em `js/config.js`); o corte muda aos poucos
-  com a proporção da janela; no celular (`ehCelular`) valem as regras da versão de iPhone, com faixas pretas, e em pé o jogo é bloqueado; na Missão 1 a primeira gaveta não é
+  com a proporção da janela; no celular (`ehCelular`) valem as regras da versão de iPhone, com faixas pretas; em pé o jogo é bloqueado no celular e no tablet (`telaDeToque`, "vire o tablet"); na Missão 1 a primeira gaveta não é
   clicável (no app ela chama imagens que não existem); na mesa, cada objeto só vale no seu lugar;
+  bilhete com "ok" à vista: tocar em qualquer lugar da tela dá o ok (`botaoDePagina` em `js/papeis.js`; nas páginas com seta, não);
+  no Safari do iPhone/iPad, a faixa da Apple oferece o app da App Store (`apple-itunes-app` em `index.html`);
   "© 2026 Isabella Brum", discreto e na letra do sistema, no canto de cima, à direita, do menu (`avisoDeDireitos()` em `js/menu.js`).
 - Missão 3 (como no app 1.3): arrastar a fita ou o conversor na sala antes de ler o quadro mostra "check your task board" por 2,5 s;
   depois de ler, o arraste abre a mesa. Um clique parado no inventário não conta como arraste (mais de 10 px).
