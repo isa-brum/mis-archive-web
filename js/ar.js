@@ -1,7 +1,8 @@
 // AR-CONDICIONADO — consertar as duas aletas e girar o seletor até a temperatura certa
 "use strict";
 
-const Seletor = { x: 1564.2, y: 1126.5, passo: 70, ultimoNivel: 2, folga: 10 };
+// ajusteFinal: no último passo o botão assenta 10° a mais (−150°), para o risco ficar no meio do "20°C"
+const Seletor = { x: 1564.2, y: 1126.5, passo: 70, ultimoNivel: 2, folga: 10, ajusteFinal: 10 };
 
 async function abrirAr(anterior) {
   const cena = new Cena(CONFIG.ancoraDoCentro);
@@ -87,7 +88,7 @@ async function abrirAr(anterior) {
     };
     const soltar = () => {
       dedo = ultimo = null;
-      desenhar(-Seletor.passo * nivel, true);
+      desenhar(-Seletor.passo * nivel - (nivel === Seletor.ultimoNivel ? Seletor.ajusteFinal : 0), true);
     };
 
     seletor.addEventListener("pointerdown", (e) => {
