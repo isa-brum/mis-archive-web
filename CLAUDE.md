@@ -1,14 +1,14 @@
 # MIS Archive — versão web
 
 Versão web do jogo MIS Archive, de Isabella Brum. O app (fonte de verdade da arte, dos textos e das posições)
-fica em `../MIS Archive 1.3` e tem seu próprio `CLAUDE.md`; as regras de lá valem aqui.
+fica em `../MIS Archive 1.3 - iOS` e tem seu próprio `CLAUDE.md`; as regras de lá valem aqui.
 `copiar_assets.py` acha sozinho a pasta `MIS Archive…` de versão mais alta ao lado da web.
 
 - Fale em português e explique de forma simples. Isabella é artista e designer.
 - Nunca altere, comprima nem regenere imagens, fontes ou vídeo: imagens, fontes e `dados/` são gerados por
   `ferramentas/copiar_assets.py` (cópia byte a byte). Se precisar de variação, pergunte antes.
-- Vídeo final (exceção autorizada pela Isabella, 14/12/2026): a web usa um de 640×480, não o 192×144 do app (pixelava no
-  computador). Ele é feito por `swift ferramentas/montar_video.swift`, a partir do vídeo original do MIS
+- Vídeo final (exceção autorizada pela Isabella, 14/12/2026): a web usa um de 640×480 (o de 192×144 pixelava no
+  computador); desde 18/12/2026 o app usa o mesmo arquivo. Ele é feito por `swift ferramentas/montar_video.swift`, a partir do vídeo original do MIS
   (`../../13. Vídeo original cedido pelo MIS/`), com os cortes e o enquadramento do app 1.3 (os tempos estão no script).
   `copiar_assets.py` não toca no vídeo.
 - A forma de jogar não muda. Nunca criar alternativa ao arraste da fita.
